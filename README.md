@@ -36,10 +36,11 @@ jobs:
 Prefer `approvers-json` to `approver-keys`: it names **people**, so a quorum counts people rather than keys,
 and it carries the console origin and RP ID, so you do not pass `webauthn-origin` / `webauthn-rp-id` separately.
 Export it from your INTYGA console (Approvals → Trust anchor), review it, and keep it as a repository
-variable. `approver-keys` (a flat list of base64 public keys, with `webauthn-origin` and `webauthn-rp-id`)
-still works.
+variable. The export must include your workspace ID (`tenantId`). If you use `approver-keys`
+instead, set `INTYGA_TENANT_ID` in the step's `env` and supply `webauthn-origin` and
+`webauthn-rp-id` for passkey receipts.
 
-See [`deploy.yml`](./deploy.yml) for the full workflow.
+See [`deploy.yml`](https://github.com/intyga-dev/require-approval/blob/main/examples/deploy.yml) for the full workflow.
 
 ## How it works
 Three steps, so the approver is **notified where they already are** instead of hunting through CI logs:
