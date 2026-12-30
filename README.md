@@ -35,8 +35,8 @@ jobs:
 
 Prefer `approvers-json` to `approver-keys`: it names **people**, so a quorum counts people rather than keys,
 and it carries the console origin and RP ID, so you do not pass `webauthn-origin` / `webauthn-rp-id` separately.
-Export it from your INTYGA console (Approvals → Trust anchor), review it, and keep it as a repository
-variable. The export must include your workspace ID (`tenantId`). If you use `approver-keys`
+Export it from your INTYGA console: open **Governance → Approval Rules**, expand **Export trust anchor for independent verification** and select **Download** ([direct link](https://app.intyga.com/approvals?open=trust-anchor)).
+Review it, and keep it as a repository variable. The export must include your workspace ID (`tenantId`). If you use `approver-keys`
 instead, set `INTYGA_TENANT_ID` in the step's `env` and supply `webauthn-origin` and
 `webauthn-rp-id` for passkey receipts.
 
@@ -64,7 +64,7 @@ pipeline continues — they never open GitHub. A convenience gate, not a blockin
 | `web-url` | ✅ | — | Console base URL hosting `/approve` |
 | `client-id` / `client-secret` | ✅ | — | A **SERVICE**-identity API key (passed via env, never on argv) |
 | `target` | ✅ | — | The environment/RP being acted on. Bound into the signature (DIV Target Isolation), so an approval minted for staging cannot be replayed against prod |
-| `action-type` | ✅ | — | Stable id bound into the signature, e.g. `deploy_production` |
+| `action-type` | ✅ | — | Stable id bound into the signature, e.g. `deploy_production`. The same field as the CLI's `--type` and the REST API's `actionType` |
 | `action-description` | ✅ | — | Shown to the approver (WYSIWYS) |
 | `approvers-json` | one of the two | — | The trusted approvers as an `intyga-trust-anchor` JSON document from your console: people with their keys, plus the console origin and RP ID. Give this **or** `approver-keys`, not both |
 | `approver-keys` | one of the two | — | Comma-separated base64 approver public keys **you** trust. Verification must use a key you resolved — a receipt cannot vouch for its own signer, so there is no default |
